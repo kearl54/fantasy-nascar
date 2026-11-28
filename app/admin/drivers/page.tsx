@@ -27,6 +27,12 @@ export default function AdminDriversPage() {
   const [newName, setNewName] = useState('')
   const [newCar, setNewCar] = useState('')
   const [adding, setAdding] = useState(false)
+  
+  const [sortKey, setSortKey] = useState<'car_number' | 'name' | 'standings_rank'>(
+    'car_number'
+  )
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
+  const [savingAll, setSavingAll] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -78,6 +84,32 @@ export default function AdminDriversPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+   const saveAllDrivers = async () => {
+    setSavingAll(true)
+    setError('')
+    setMessage('')
+    try {
+      for (const d of drivers) {
+        const { error: uErr } = await supabase
+          .from('drivers')
+          .update({
+            name: d.name.trim(),
+            car_number: String(d.car_number ?? '').trim(),
+            team: (d as any).team?.trim?.() || (d as any).team || null,
+            standings_rank: d.standings_rank,
+            is_active: d.is_active !== false,
+          })
+          .eq('id', d.id)
+        if (uErr) throw uErr
+      }
+      setMessage(`Saved all ${drivers.length} drivers.`)
+      await load()
+    } catch (err: any) {
+      setError(err.message || 'Failed to save all')
+    }
+    setSavingAll(false)
+  }
+  
   const saveDriver = async (d: Driver) => {
     setSavingId(d.id)
     setError('')
@@ -125,6 +157,32 @@ export default function AdminDriversPage() {
     }
     setAdding(false)
   }
+  
+    const toggleSort = (key: 'car_number' | 'name' | 'standings_rank') => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
+    } else {
+      setSortKey(key)
+      setSortDir('asc')
+    }
+  }
+
+  const sortedDrivers = [...drivers].sort((a, b) => {
+    const dir = sortDir === 'asc' ? 1 : -1
+    if (sortKey === 'name') {
+      return a.name.localeCompare(b.name) * dir
+    }
+    if (sortKey === 'standings_rank') {
+      const ra = a.standings_rank ?? 9999
+      const rb = b.standings_rank ?? 9999
+      return (ra - rb) * dir
+    }
+    // car_number
+    const ca = parseInt(String(a.car_number ?? ''), 10)
+    const cb = parseInt(String(b.car_number ?? ''), 10)
+    if (!isNaN(ca) && !isNaN(cb)) return (ca - cb) * dir
+    return String(a.car_number ?? '').localeCompare(String(b.car_number ?? '')) * dir
+  })
 
   if (loading) {
     return (
@@ -186,21 +244,60 @@ export default function AdminDriversPage() {
             </button>
           </div>
         </div>
+		
+		<div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-gray-500">
+            Click column headers to sort. Use <strong>Save all</strong> after
+            multiple edits.
+          </p>
+          <button
+            type="button"
+            onClick={saveAllDrivers}
+            disabled={savingAll || drivers.length === 0}
+            className="bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+          >
+            {savingAll ? 'Saving all...' : 'Save all'}
+          </button>
+        </div>
 
         {/* List */}
         <div className="bg-white border rounded-xl overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-gray-500">
-                <th className="p-3">Car</th>
-                <th className="p-3">Name</th>
-                <th className="p-3">Rank</th>
+                <th className="p-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('car_number')}
+                    className="font-semibold hover:text-gray-900"
+                  >
+                    Car{sortKey === 'car_number' ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                  </button>
+                </th>
+                <th className="p-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('name')}
+                    className="font-semibold hover:text-gray-900"
+                  >
+                    Name{sortKey === 'name' ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                  </button>
+                </th>
+                <th className="p-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('standings_rank')}
+                    className="font-semibold hover:text-gray-900"
+                  >
+                    Rank{sortKey === 'standings_rank' ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                  </button>
+                </th>
                 <th className="p-3">Active</th>
                 <th className="p-3"></th>
               </tr>
             </thead>
             <tbody>
-              {drivers.map((d) => (
+              {sortedDrivers.map((d) => (
                 <tr
                   key={d.id}
                   className={`border-b last:border-0 ${
