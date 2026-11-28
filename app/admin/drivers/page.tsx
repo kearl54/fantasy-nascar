@@ -47,9 +47,9 @@ export default function AdminDriversPage() {
       .filter(Boolean)
 
     // Temporary: put YOUR user id here if env is empty
-    const fallbackAdmins = [
-      // 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
-    ]
+    const fallbackAdmins: string[] = [
+	  '7cd97acf-586e-4214-8486-8016a950d934',
+	]
 
     const isAdmin =
       adminIds.includes(user.id) || fallbackAdmins.includes(user.id)
