@@ -89,20 +89,29 @@ export default function AdminDriversPage() {
     setError('')
     setMessage('')
     try {
+      let saved = 0
       for (const d of drivers) {
-        const { error: uErr } = await supabase
+        const { data, error: uErr } = await supabase
           .from('drivers')
           .update({
             name: d.name.trim(),
             car_number: String(d.car_number ?? '').trim(),
-            team: (d as any).team?.trim?.() || (d as any).team || null,
             standings_rank: d.standings_rank,
             is_active: d.is_active !== false,
           })
           .eq('id', d.id)
+          .select('id')
+
         if (uErr) throw uErr
+
+        if (!data || data.length === 0) {
+          throw new Error(
+            `Save did not update driver id ${d.id} (${d.name}). Likely RLS.`
+          )
+        }
+        saved++
       }
-      setMessage(`Saved all ${drivers.length} drivers.`)
+      setMessage(`Saved all ${saved} drivers.`)
       await load()
     } catch (err: any) {
       setError(err.message || 'Failed to save all')
@@ -110,11 +119,12 @@ export default function AdminDriversPage() {
     setSavingAll(false)
   }
   
-  const saveDriver = async (d: Driver) => {
+    const saveDriver = async (d: Driver) => {
     setSavingId(d.id)
     setError('')
     setMessage('')
-    const { error: uErr } = await supabase
+
+    const { data, error: uErr } = await supabase
       .from('drivers')
       .update({
         name: d.name.trim(),
@@ -123,9 +133,23 @@ export default function AdminDriversPage() {
         is_active: d.is_active !== false,
       })
       .eq('id', d.id)
+      .select('id, name, car_number, standings_rank, is_active')
 
-    if (uErr) setError(uErr.message)
-    else setMessage(`Saved ${d.name}`)
+    if (uErr) {
+      setError(uErr.message)
+      setSavingId(null)
+      return
+    }
+
+    if (!data || data.length === 0) {
+      setError(
+        'Save did not update any row (likely RLS). Check drivers UPDATE policy.'
+      )
+      setSavingId(null)
+      return
+    }
+
+    setMessage(`Saved ${data[0].name} (#${data[0].car_number})`)
     setSavingId(null)
   }
 
