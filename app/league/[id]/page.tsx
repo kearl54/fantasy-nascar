@@ -66,8 +66,6 @@ function LeagueContent() {
   const [newTeamName, setNewTeamName] = useState('')
   const [editingLeagueName, setEditingLeagueName] = useState(false)
   const [newLeagueName, setNewLeagueName] = useState('')
-  
-  const [seasonHistory, setSeasonHistory] = useState<any[]>([])
 
   const getFinishPoints = (pos: number): number => {
     if (pos === 1) return 55
@@ -99,15 +97,6 @@ function LeagueContent() {
 	if (user && leagueData.commissioner_id === user.id) {
 	  setIsCommissioner(true)
 	}
-	
-	// Past seasons (champion + final standings)
-	const { data: historyData } = await supabase
-      .from('season_history')
-      .select('id, season_year, end_race, completed_at, standings')
-      .eq('league_id', leagueId)
-      .order('season_year', { ascending: false })
-
-      setSeasonHistory(historyData || [])
 
     const currentRace = leagueData.current_race || leagueData.start_race
 
@@ -1294,96 +1283,7 @@ const standings = (() => {
     </Link>
   )}
 </div>
-
-          {seasonHistory.length > 0 && (
-            <div className="bg-white rounded-2xl shadow-sm border p-6">
-              <h2 className="text-xl font-bold mb-4">Season History</h2>
-              <div className="space-y-4">
-                {seasonHistory.map((h) => {
-                  const list = Array.isArray(h.standings) ? h.standings : []
-                  const champion =
-                    list.find((s: any) => s.place === 1) || list[0]
-                  return (
-                    <div
-                      key={h.id}
-                      className="border rounded-xl p-4 bg-amber-50/50 border-amber-100"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                        <h3 className="font-semibold text-lg">
-                          {h.season_year} Season
-                        </h3>
-                        <span className="text-sm text-gray-500">
-                          Final race {h.end_race}
-                        </span>
-                      </div>
-                      {champion && (
-                        <p className="text-base mb-3">
-                          <span className="text-amber-800 font-medium">
-                            Champion:{' '}
-                          </span>
-                          <span className="font-semibold">
-                            {champion.team_name}
-                          </span>
-                          {champion.points != null && (
-                            <span className="text-gray-600">
-                              {' '}
-                              · {champion.points} pts
-                            </span>
-                          )}
-                        </p>
-                      )}
-                      {list.length > 0 && (
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-sm">
-                            <thead>
-                              <tr className="text-left text-gray-500 border-b">
-                                <th className="py-1 pr-2">#</th>
-                                <th className="py-1 pr-2">Team</th>
-                                <th className="py-1 pr-2 text-right">Pts</th>
-                                <th className="py-1 pr-2 text-right">Wins</th>
-                                <th className="py-1 text-right">Top 5</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {list
-                                .slice()
-                                .sort(
-                                  (a: any, b: any) =>
-                                    (a.place ?? 99) - (b.place ?? 99)
-                                )
-                                .map((s: any) => (
-                                  <tr
-                                    key={s.user_id || `${h.id}-${s.place}`}
-                                    className="border-b last:border-0"
-                                  >
-                                    <td className="py-1.5 pr-2 text-gray-400">
-                                      {s.place}
-                                    </td>
-                                    <td className="py-1.5 pr-2 font-medium">
-                                      {s.team_name}
-                                    </td>
-                                    <td className="py-1.5 pr-2 text-right">
-                                      {s.points}
-                                    </td>
-                                    <td className="py-1.5 pr-2 text-right">
-                                      {s.wins ?? 0}
-                                    </td>
-                                    <td className="py-1.5 text-right">
-                                      {s.top5s ?? 0}
-                                    </td>
-                                  </tr>
-                                ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-		  
+          		  
         {/* 1. Pick Order */}
         <div className="bg-white rounded-2xl shadow-sm border p-6">
 		   {!leagueLocked && (
