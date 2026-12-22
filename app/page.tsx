@@ -76,6 +76,11 @@ export default function HomePage() {
               Sign Up
             </Link>
           </div>
+          <p className="text-center text-sm text-gray-600 mt-4">
+            <Link href="/how-to-play" className="text-blue-600 hover:underline">
+              How to Play Fantasy NASCAR
+            </Link>
+          </p>
         </div>
       </div>
     )
@@ -94,6 +99,14 @@ export default function HomePage() {
           >
             Sign Out
           </button>
+        </div>
+        <div className="mb-4">
+          <Link
+            href="/how-to-play"
+            className="text-sm text-blue-600 hover:underline"
+          >
+            How to Play
+          </Link>
         </div>
 
         {/* Team name(s) */}
