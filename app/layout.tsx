@@ -12,12 +12,12 @@ const defaultUrl = process.env.VERCEL_URL
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
   title: {
-    default: 'RacerPicks',
-    template: '%s | RacerPicks',
+    default: 'RacerPicks - Fantasy NASCAR',
+    template: '%s | RacerPicks - Fantasy NASCAR',
   },
   description:
     'Fantasy NASCAR — pick drivers, compete weekly, and follow the Cup Series.',
-  applicationName: 'RacerPicks',
+  applicationName: 'RacerPicks - Fantasy NASCAR',
 }
 
 const geistSans = Geist({
