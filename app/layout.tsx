@@ -50,20 +50,35 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <header className="w-full border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
-            <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-center">
-              <Link href="/" className="inline-flex items-center">
-                <Image
-                  src="/racerpicks-logo.png"
-                  alt="RacerPicks"
-                  width={220}
-                  height={60}
-                  className="h-12 w-auto sm:h-14"
-                  priority
-                />
-              </Link>
-            </div>
-          </header>
+          <header className="w-full bg-white">
+		   <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+			<Link href="/" className="inline-flex items-center">
+			  <Image
+				src="/racerpicks-logo.png"
+				alt="RacerPicks"
+				width={220}
+				height={60}
+				className="h-10 w-auto sm:h-12"
+				priority
+			  />
+			</Link>
+			<div className="flex items-center gap-3 sm:gap-4">
+			  <Link href="/how-to-play" className="text-sm font-medium text-black">
+				How to Play
+			  </Link>
+			  <Link
+				href="/auth/login"
+				className="inline-flex min-h-10 items-center rounded-full bg-black px-4 text-sm font-semibold text-white"
+			  >
+				Log in
+			  </Link>
+			</div>
+		  </div>
+		  <div
+			aria-hidden="true"
+			className="h-1.5 bg-[repeating-linear-gradient(90deg,#111_0_0.55rem,#e4570e_0.55rem_1.1rem)]"
+		  />
+		</header>
           {children}
         </ThemeProvider>
       </body>
