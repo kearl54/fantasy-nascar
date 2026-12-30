@@ -57,11 +57,17 @@ export default function HomePage() {
   // Not logged in
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center px-4 py-12">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 text-center tracking-tight max-w-4xl mb-10 leading-tight">
+          Finally! Fantasy NASCAR as fun as fantasy football.
+        </h1>
+
         <div className="bg-white rounded-xl shadow-md p-10 max-w-md w-full text-center">
-          <h1 className="text-3xl font-bold mb-2">Fantasy NASCAR</h1>
-          <p className="text-gray-600 mb-8">Pick drivers. Compete weekly. Follow the Cup Series.</p>
-          
+          <h2 className="text-3xl font-bold mb-2">Fantasy NASCAR</h2>
+          <p className="text-gray-600 mb-8">
+            Pick drivers. Compete weekly. Battle for the championship. Follow the Cup Series.
+          </p>
+
           <div className="space-y-3">
             <Link
               href="/auth/login"
