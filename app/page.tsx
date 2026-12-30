@@ -57,7 +57,7 @@ export default function HomePage() {
   // Not logged in
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center px-4 py-12">
+        <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-start px-4 pt-6 sm:pt-8 pb-12">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 text-center tracking-tight max-w-4xl mb-10 leading-tight">
           Finally! Fantasy NASCAR as fun as fantasy football.
         </h1>
