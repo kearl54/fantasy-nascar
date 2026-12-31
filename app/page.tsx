@@ -202,7 +202,7 @@ export default function HomePage() {
                 <Link
                   key={league.id}
                   href={`/league/${league.id}`}
-                  className="block border rounded-lg p-4 hover:bg-gray-50 transition"
+                  className="block border rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition"
                 >
                   <div className="font-medium text-lg">{league.name}</div>
                   <div className="text-sm text-gray-500 mt-1">
