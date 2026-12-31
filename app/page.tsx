@@ -109,7 +109,7 @@ if (!user) {
             <p className="font-bold text-[#e4570e]">02</p>
             <h3 className="mt-4 text-lg font-bold">One driver is assigned</h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-              Teams that submitted are filled first, in pick order. Teams that skip still get a driver from the Cup standings.
+              Teams that submitted are filled first, in pick order. Teams that forgot to submit still get a driver from the Cup standings.
             </p>
           </li>
           <li className="rounded-2xl bg-[#f1f0ec] p-5">
@@ -133,7 +133,7 @@ if (!user) {
           <article className="rounded-2xl border border-[#e6e4df] bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-extrabold tracking-tight">Standings that stay honest</h2>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-              Points, wins, top 5s, top 10s, and how far you sit behind the leader. Commissioners can correct a bad week — the rest of the season runs itself.
+              Points, wins, top 5s, top 10s, and how far you sit behind the leader. The season runs automatically - commissioner section can be used to fix errors.
             </p>
           </article>
         </div>
