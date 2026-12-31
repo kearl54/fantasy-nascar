@@ -28,7 +28,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="w-full bg-white">
+    <header className="w-full bg-white dark:bg-gray-950">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <Link href="/" className="inline-flex items-center">
           <Image
@@ -41,21 +41,21 @@ export function SiteHeader() {
           />
         </Link>
         <div className="flex items-center gap-3 sm:gap-4">
-          <Link href="/how-to-play" className="text-sm font-medium text-black">
+          <Link href="/how-to-play" className="text-sm font-medium text-black dark:text-gray-100">
             How to Play
           </Link>
           {signedIn ? (
             <button
               type="button"
               onClick={logOut}
-              className="inline-flex min-h-10 items-center rounded-full bg-black px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-10 items-center rounded-full bg-black px-4 text-sm font-semibold text-white dark:bg-white dark:text-black"
             >
               Log out
             </button>
           ) : (
             <Link
               href="/auth/login"
-              className="inline-flex min-h-10 items-center rounded-full bg-black px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-10 items-center rounded-full bg-black px-4 text-sm font-semibold text-white dark:bg-white dark:text-black"
             >
               Log in
             </Link>
