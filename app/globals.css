@@ -187,3 +187,36 @@
 .dark textarea::placeholder {
   color: #9ca3af;
 }
+/* Season Complete stays a light card. Text on it stays dark.
+   The silver card was turned black, so its text stays light. */
+.dark .from-amber-50 {
+  color: #1c1917 !important;
+}
+.dark .from-amber-50 .text-gray-500,
+.dark .from-amber-50 .text-gray-600,
+.dark .from-amber-50 .text-gray-700,
+.dark .from-amber-50 .text-gray-800,
+.dark .from-amber-50 .text-gray-900,
+.dark .from-amber-50 .text-orange-700,
+.dark .from-amber-50 .text-amber-700,
+.dark .from-amber-50 .text-amber-900 {
+  color: #1c1917 !important;
+}
+.dark .from-amber-50 .bg-gray-100,
+.dark .from-amber-50 .bg-gray-100 * {
+  color: #f9fafb !important;
+}
+
+/* Commissioner Tools and the locked banner: lighter orange on the dark panel */
+.dark .bg-amber-50 {
+  background-color: #292524 !important;
+  border-color: #57534e !important;
+  color: #ffedd5 !important;
+}
+.dark .bg-amber-50 .text-amber-900,
+.dark .bg-amber-50 .text-amber-800,
+.dark .bg-amber-50 .text-amber-700,
+.dark .bg-amber-50 .text-orange-800,
+.dark .bg-amber-50 .text-orange-700 {
+  color: #fdba74 !important;
+}
