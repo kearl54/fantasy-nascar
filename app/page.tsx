@@ -39,13 +39,7 @@ export default function HomePage() {
     load()
   }, [])
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut()
-    router.refresh()
-    setUser(null)
-    setLeagues([])
-  }
-
+  
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -162,15 +156,7 @@ if (!user) {
     <div className="min-h-screen bg-gray-100 py-10 px-4">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-2">
-          <h1 className="text-3xl font-bold">Fantasy NASCAR</h1>
-          <button
-            onClick={handleSignOut}
-            className="text-sm text-gray-600 hover:text-gray-900"
-          >
-            Sign Out
-          </button>
-        </div>
+        <h1 className="text-3xl font-bold mb-2">Fantasy NASCAR</h1>
         <div className="mb-4">
           <Link
             href="/how-to-play"
