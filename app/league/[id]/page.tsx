@@ -701,71 +701,41 @@ for (const assignment of assignments) {
     setProcessing(false)
   }
   
+		const endSeason = async () => {
+			if (!league || !isCommissioner) return
+			if (!seasonComplete) {
+			  setError('Season is not complete yet. Enter results for the final race first.')
+			  return
+			}
+			if (
+			  !confirm(
+				'End this season? Final standings will be saved and the league will be locked until you start a new season.'
+			  )
+			) {
+			  return
+			}
 
-	const endSeason = async () => {
-	  if (!league || !isCommissioner) return
-	  if (!seasonComplete) {
-		setError('Season is not complete yet. Enter results for the final race first.')
-		return
-	  }
-	  if (
-		!confirm(
-		  'End this season? Final standings will be saved and the league will be locked until you start a new season.'
-		)
-	  ) {
-		return
-	  }
+			setEndingSeason(true)
+			setError('')
+			setMessage('')
 
-	  setEndingSeason(true)
-	  setError('')
-	  setMessage('')
+			try {
+			  const res = await fetch('/api/leagues/end-season', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ leagueId }),
+			  })
+			  const body = await res.json()
+			  if (!res.ok) throw new Error(body.error || 'Failed to end season')
 
-	  try {
-		const finalStandings = standings.map((s: any, idx: number) => ({
-		  place: idx + 1,
-		  user_id: s.user_id || s.id,
-		  team_name: s.team_name,
-		  points: s.displayPoints ?? s.totalPoints ?? 0,
-		  wins: s.wins ?? 0,
-		  top5s: s.top5s ?? 0,
-		  top10s: s.top10s ?? 0,
-		  inChase: s.inChase ?? false,
-		}))
+			  setLeague({ ...league, status: 'completed' })
+			  setMessage('Season ended. Champion and final standings have been saved.')
+			} catch (err: any) {
+			  setError(err.message || 'Failed to end season')
+			}
 
-		const { error: historyError } = await supabase
-		  .from('season_history')
-		  .insert({
-			league_id: leagueId,
-			season_year: league.season_year || 2026,
-			end_race: league.end_race || 36,
-			standings: finalStandings,
-		  })
-
-		if (historyError) {
-		  setError(historyError.message)
-		  setEndingSeason(false)
-		  return
-		}
-
-		const { error: leagueError } = await supabase
-		  .from('leagues')
-		  .update({ status: 'completed' })
-		  .eq('id', leagueId)
-
-		if (leagueError) {
-		  setError(leagueError.message)
-		  setEndingSeason(false)
-		  return
-		}
-
-		setLeague({ ...league, status: 'completed' })
-		setMessage('Season ended. Champion and final standings have been saved.')
-	  } catch (err: any) {
-		setError(err.message || 'Failed to end season')
-	  }
-
-	  setEndingSeason(false)
-	}
+			setEndingSeason(false)
+		  }
 
   const startNewSeason = async () => {
     if (!league || !isCommissioner) return
@@ -1067,7 +1037,14 @@ const standings = (() => {
         <div>
           <Link href="/" className="text-blue-600 hover:underline text-base">← Back to Home</Link>
         </div>
-
+          <div className="flex flex-wrap gap-4 text-base">
+            <Link href="/" className="text-blue-600 hover:underline">
+              ← Back to Home
+            </Link>
+            <Link href="/how-to-play" className="text-blue-600 hover:underline">
+              How to Play
+            </Link>
+          </div>
         <div className="bg-white rounded-2xl shadow-sm border p-6">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
