@@ -737,21 +737,19 @@ for (const assignment of assignments) {
 			setEndingSeason(false)
 		  }
 
-  const startNewSeason = async () => {
+   const startNewSeason = async () => {
     if (!league || !isCommissioner) return
-    if (league.status !== 'completed') {
-      setError('Season must be ended and locked before starting a new one.')
-      return
-    }
 
-    const nextYear =
-      (league.season_year || new Date().getFullYear()) + 1
+    const repairing = league.status !== 'completed'
+    const nextYear = repairing
+      ? league.season_year
+      : (league.season_year || new Date().getFullYear()) + 1
 
     if (
       !confirm(
-        `Start the ${nextYear} season?\n\n` +
-          `This will reset to Race 1 and clear assignments, submissions, and pick orders.\n` +
-          `Members, team names, and past season history will be kept.`
+        repairing
+          ? `Clear the leftover pick order and driver assignments for ${nextYear}?\n\nThe archived season is kept. Race ${league.start_race || 1} will be blank.`
+          : `Start the ${nextYear} season?\n\nThe archived season is kept. Pick order and driver assignments will be cleared.`
       )
     ) {
       return
@@ -760,6 +758,23 @@ for (const assignment of assignments) {
     setStartingSeason(true)
     setError('')
     setMessage('')
+
+    try {
+      const res = await fetch('/api/leagues/start-season', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ leagueId }),
+      })
+      const body = await res.json()
+      if (!res.ok) throw new Error(body.error || 'Failed to start season')
+      setMessage(body.message)
+      await loadData()
+    } catch (err: any) {
+      setError(err.message || 'Failed to start season')
+    }
+
+    setStartingSeason(false)
+  }
 
     try {
       // 1) Clear operational data only
@@ -1260,6 +1275,25 @@ const standings = (() => {
     </Link>
   )}
 </div>
+
+{isCommissioner &&
+  league?.status !== 'completed' &&
+  (assignments.length > 0 || pickOrder.length > 0) && (
+    <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950">
+      <p className="font-medium">This season still has last year's picks.</p>
+      <p className="text-sm mt-1 mb-3">
+        The archived season is kept. Race {league.start_race || 1} will have no pick order and no drivers.
+      </p>
+      <button
+        type="button"
+        onClick={startNewSeason}
+        disabled={startingSeason}
+        className="bg-green-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-green-800 disabled:opacity-50"
+      >
+        {startingSeason ? 'Clearing...' : 'Clear leftover picks'}
+      </button>
+    </div>
+  )}
           		  
         {/* 1. Pick Order */}
         <div className="bg-white rounded-2xl shadow-sm border p-6">
