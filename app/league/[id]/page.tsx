@@ -776,35 +776,7 @@ for (const assignment of assignments) {
     setStartingSeason(false)
   }
 
-    try {
-      // 1) Clear operational data only
-      await supabase.from('assignments').delete().eq('league_id', leagueId)
-      await supabase.from('submissions').delete().eq('league_id', leagueId)
-      await supabase.from('pick_orders').delete().eq('league_id', leagueId)
-
-      // 2) Reset league for new season
-      const { error } = await supabase
-        .from('leagues')
-        .update({
-          season_year: nextYear,
-          current_race: 1,
-          start_race: 1,
-          end_race: 36,
-          status: 'setup', // or 'active' if you prefer
-        })
-        .eq('id', leagueId)
-
-      if (error) throw error
-
-      setMessage(`${nextYear} season started. Set pick order for Race 1 when ready.`)
-      await loadData()
-    } catch (err: any) {
-      setError(err.message || 'Failed to start new season')
-    }
-
-    setStartingSeason(false)
-  }
-
+    
   const advanceToNextRace = async () => {
     if (!league || !isCommissioner) return
     setAdvancing(true)
