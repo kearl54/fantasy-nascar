@@ -157,15 +157,7 @@ export default function HomePage() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <h1 className="text-3xl font-bold mb-2">Fantasy NASCAR</h1>
-        <div className="mb-4">
-          <Link
-            href="/how-to-play"
-            className="text-sm text-blue-600 hover:underline"
-          >
-            How to Play
-          </Link>
-        </div>
-
+        
         {/* Team name(s) */}
         {leagues.length > 0 && (
           <p className="text-gray-600 mb-8">
