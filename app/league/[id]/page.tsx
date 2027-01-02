@@ -1024,15 +1024,7 @@ const standings = (() => {
         <div>
           <Link href="/" className="text-blue-600 hover:underline text-base">← Back to Home</Link>
         </div>
-          <div className="flex flex-wrap gap-4 text-base">
-            <Link href="/" className="text-blue-600 hover:underline">
-              ← Back to Home
-            </Link>
-            <Link href="/how-to-play" className="text-blue-600 hover:underline">
-              How to Play
-            </Link>
-          </div>
-        <div className="bg-white rounded-2xl shadow-sm border p-6">
+          <div className="bg-white rounded-2xl shadow-sm border p-6">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
   {isCommissioner && editingLeagueName ? (
